@@ -25,9 +25,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap" />
-  <script>document.documentElement.classList.add('js');</script>
-  <script type="module" crossorigin src="/assets/main-kpR2uE9i.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-DogBp8Zc.css">
+  <script>
+    (function (root) {
+      root.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      // Start states for scripted motion live under .motion; drop it if main.js never reports in.
+      root.classList.add('motion');
+      setTimeout(function () { if (!root.classList.contains('ready')) root.classList.remove('motion'); }, 3000);
+    })(document.documentElement);
+  </script>
+  <script type="module" crossorigin src="/assets/main-Ct4bLhiu.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-BwhC7y4f.css">
 </head>
 
 <body>
@@ -131,8 +139,44 @@
       </div>
 
       <div class="wrap hero__copy">
-        <h1>Eric Spector</h1>
-        <div>
+        <div class="hero__name">
+        <!-- The name is a picture of grease-pencil handwriting (image model, hand 4 of the 2026-12-15 sheet,
+             shifted to the site's red). It is written on through a mask: one path per pen stroke along the
+             middle of the lettering, in the order and direction a hand writes them (E top bar first, S from its
+             top, p stem down before its bowl, t stem before its bar), each with its start (--t) and duration (--d). The
+             rectangle then uncovers whatever the pen path missed, and is all there is without animation. -->
+        <h1 class="sig" style="--sig-run: 2015ms">
+          <span class="visually-hidden">Eric Spector</span>
+          <svg class="sig__hand" viewBox="0 0 1500 380" aria-hidden="true" focusable="false">
+            <mask id="sig-pen" maskUnits="userSpaceOnUse" x="0" y="0" width="1500" height="380">
+              <g fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round">
+              <path pathLength="1" style="--t: 0ms; --d: 44ms" d="M73 73L79 73L85 67L91 61L97 59L103 59L109 57L115 57L121 55L127 53L133 51L139 49L145 47L151 47L157 45L163 43L169 43L175 41L181 39L187 39L193 37L199 39" />
+              <path pathLength="1" style="--t: 80ms; --d: 65ms" d="M79 75L79 81L79 87L77 93L77 99L75 105L73 111L71 117L69 123L67 129L65 135L63 141L61 147L61 153L61 159L59 165L59 171L63 175L69 175L75 173L81 173L87 171L93 169L99 167L105 167L111 165L117 163L123 161L129 159L135 159L141 157L147 157L151 157" />
+              <path pathLength="1" style="--t: 181ms; --d: 82ms" d="M59 175L55 179L51 185L47 191L45 197L45 203L43 209L43 215L41 221L39 227L37 233L35 239L35 245L33 251L31 257L31 263L29 269L29 275L29 281L31 287L37 289L43 287L49 287L55 287L61 285L67 283L73 281L79 279L85 277L91 275L97 273L103 271L109 271L115 269L121 267L127 267L133 265L139 263L145 263L151 261L155 263" />
+              <path pathLength="1" style="--t: 299ms; --d: 55ms" d="M207 263L207 257L209 251L209 245L211 239L211 233L213 227L215 221L217 215L219 209L219 203L223 197L223 191L227 185L233 181L239 179L245 177L251 171L255 165L261 159L267 155L273 151L279 149L285 147L291 149L297 149L299 151" />
+              <path pathLength="1" style="--t: 390ms; --d: 36ms" d="M223 159L221 165L221 171L221 177L225 183L227 183" />
+              <path pathLength="1" style="--t: 462ms; --d: 36ms" d="M345 161L345 167L343 173L343 179L341 185L339 191L337 197L337 203L335 209L333 215L333 221L331 227L329 233L329 239L327 245L327 251L327 257" />
+              <path pathLength="1" style="--t: 534ms; --d: 36ms" d="M361 93L363 95" />
+              <path pathLength="1" style="--t: 606ms; --d: 91ms" d="M467 165L467 159L467 153L465 147L459 143L453 141L447 141L441 145L435 149L429 155L423 161L417 167L413 173L409 179L407 185L403 191L401 197L397 203L397 209L395 215L393 221L393 227L393 233L395 239L395 245L397 251L403 257L409 261L415 263L421 265L427 265L433 265L439 263L445 261L451 259L457 257L463 255L469 251L475 247L481 243L487 239L493 233L495 231" />
+              <path pathLength="1" style="--t: 843ms; --d: 175ms" d="M759 75L761 73L763 67L767 61L767 55L767 49L767 43L765 37L759 31L753 27L747 25L741 23L735 23L729 23L723 25L717 29L711 31L705 33L699 37L693 39L687 43L681 47L675 53L669 59L663 65L659 71L655 77L651 83L649 89L649 95L649 101L651 107L653 113L657 119L661 125L667 131L673 135L679 141L685 145L691 149L697 153L703 159L709 163L715 169L721 175L725 181L731 187L733 193L735 199L737 205L737 211L737 217L735 223L735 229L731 235L725 241L719 247L713 253L707 257L701 259L695 263L689 265L683 267L677 269L671 269L665 271L659 271L653 269L647 269L641 269L635 267L629 263L623 261L617 255L613 249L611 243L611 237L613 231L615 225L617 219" />
+              <path pathLength="1" style="--t: 1054ms; --d: 66ms" d="M807 159L803 165L803 171L799 177L797 183L797 189L795 195L793 201L791 207L791 213L789 219L789 225L787 231L787 237L787 243L783 249L781 255L779 261L777 267L777 273L775 279L775 285L773 291L771 297L769 303L769 309L767 315L765 321L765 327L765 333L763 339L761 345L763 351" />
+              <path pathLength="1" style="--t: 1156ms; --d: 74ms" d="M807 159L811 153L817 151L823 149L829 147L835 143L841 141L847 139L853 141L859 141L865 145L871 149L873 155L875 161L875 167L875 173L875 179L875 185L873 191L871 197L869 203L865 209L861 215L855 221L849 227L843 233L837 237L831 241L825 245L819 245L813 247L807 247L801 247L795 247L789 247L787 245" />
+              <path pathLength="1" style="--t: 1266ms; --d: 107ms" d="M923 195L929 193L935 193L941 191L947 191L953 187L959 185L965 181L971 175L977 169L981 163L983 157L985 151L985 145L985 139L981 133L975 133L969 131L963 133L957 135L951 141L945 145L941 151L935 157L931 163L927 169L925 175L923 181L923 187L921 193L915 199L911 205L911 211L911 217L911 223L913 229L915 235L921 241L927 247L933 249L939 249L945 249L951 249L957 247L963 245L969 243L975 239L981 237L987 231L993 229" />
+              <path pathLength="1" style="--t: 1409ms; --d: 80ms" d="M1093 151L1093 145L1091 139L1085 135L1079 133L1073 135L1067 137L1061 143L1055 149L1049 155L1045 161L1041 167L1037 173L1033 179L1031 185L1027 191L1027 197L1025 203L1025 209L1023 215L1025 221L1025 227L1027 233L1033 239L1039 243L1045 243L1051 245L1057 245L1063 243L1069 243L1075 241L1081 237L1087 235L1093 231L1099 227L1105 223L1111 219L1113 217" />
+              <path pathLength="1" style="--t: 1525ms; --d: 36ms" d="M1203 39L1203 41L1201 47L1199 53L1197 59L1195 65L1193 71L1191 77L1191 83L1189 89L1189 95L1189 101L1187 107" />
+              <path pathLength="1" style="--t: 1597ms; --d: 43ms" d="M1175 119L1175 123L1175 129L1173 135L1173 141L1173 147L1171 153L1169 159L1169 165L1167 171L1167 177L1165 183L1163 189L1163 195L1161 201L1159 207L1159 213L1157 219L1157 225L1155 231L1155 237L1155 243L1155 249" />
+              <path pathLength="1" style="--t: 1676ms; --d: 39ms" d="M1133 121L1139 121L1145 119L1151 119L1157 119L1163 117L1169 117L1175 117L1181 115L1187 109L1193 109L1199 109L1205 109L1211 109L1217 109L1223 107L1229 107L1235 107L1241 105L1247 105L1251 105" />
+              <path pathLength="1" style="--t: 1751ms; --d: 95ms" d="M1233 195L1235 189L1237 183L1241 177L1245 171L1247 165L1253 159L1257 153L1261 147L1267 143L1273 141L1279 137L1285 137L1291 139L1297 139L1303 141L1309 145L1313 151L1315 157L1317 163L1317 169L1317 175L1315 181L1315 187L1313 193L1309 199L1305 205L1301 211L1297 217L1291 223L1285 227L1279 231L1273 235L1267 237L1261 237L1255 237L1249 237L1243 233L1239 229L1235 223L1233 217L1233 211L1233 205L1233 199L1233 197" />
+              <path pathLength="1" style="--t: 1882ms; --d: 61ms" d="M1355 229L1355 223L1357 217L1357 211L1359 205L1361 199L1363 193L1365 187L1367 181L1369 175L1371 169L1375 163L1379 159L1385 157L1391 153L1397 149L1403 145L1409 139L1415 135L1421 131L1427 127L1433 123L1439 121L1445 121L1451 121L1457 121L1463 123L1469 125L1475 127" />
+              <path pathLength="1" style="--t: 1979ms; --d: 36ms" d="M1371 135L1371 141L1371 147L1369 153L1373 159" />
+              </g>
+              <rect class="sig__rest" width="1500" height="380" fill="#fff" style="--t: 2015ms" />
+            </mask>
+            <image href="/images/name-wax.webp" width="1500" height="380" mask="url(#sig-pen)" />
+          </svg>
+        </h1>
+        </div>
+        <div class="hero__intro">
           <p class="hero__role">Creative Technologist, Generative AI</p>
           <p class="hero__tagline">
             I build the tools, agents and quality checks that get generative AI to make ads worth running. Before
@@ -149,6 +193,39 @@
             <button class="text-link motion-toggle" type="button" data-motion-toggle aria-pressed="false" hidden>
               Pause motion
             </button>
+          </div>
+        </div>
+
+        <!-- The tray: one photograph of an enamel darkroom tray with every tool in it. Each button sits over
+             its tool (--l --t --w --h, percent of the photograph). While a tool is in the hand, the same spot
+             photographed empty is shown over it (--gl --gt --gw --gh). The groups only matter where the tools are
+             named controls under the photograph (touch, or a narrow window); there the pencil leads. -->
+        <div class="tray" data-tray hidden>
+          <div class="tray__set" role="group" aria-label="Marking tools">
+            <div class="tray__plate">
+              <img src="/images/tray/tray.webp" width="1279" height="643" alt="" decoding="async" draggable="false" />
+            </div>
+            <p class="tray__note" data-tray-note>Pick up a tool and mark the sheet.</p>
+            <span class="tray__kit" role="group" aria-label="Pencils">
+              <button class="tool" type="button" data-tool="red" data-name="grease pencil" aria-pressed="false" style="--l:9.62;--t:11.98;--w:53.95;--h:13.22;--gl:5.94;--gt:0.16;--gw:61.14;--gh:31.88"><span>Grease pencil</span></button>
+              <button class="tool" type="button" data-tool="white" data-name="white pencil" aria-pressed="false" style="--l:9.62;--t:25.19;--w:58.64;--h:10.42;--gl:5.94;--gt:26.44;--gw:65.83;--gh:18.66"><span>White pencil</span></button>
+              <button class="tool" type="button" data-tool="charcoal" data-name="charcoal" aria-pressed="false" style="--l:9.62;--t:35.61;--w:44.72;--h:11.20;--gl:5.94;--gt:36.08;--gw:51.76;--gh:17.57"><span>Charcoal</span></button>
+            </span>
+            <span class="tray__kit" role="group" aria-label="Paint">
+              <button class="tool" type="button" data-tool="wash" data-name="watercolor brush" aria-pressed="false" style="--l:9.38;--t:46.81;--w:58.87;--h:9.33;--gl:5.94;--gt:48.06;--gw:65.83;--gh:13.84"><span>Watercolor brush</span></button>
+              <span class="tray__pans" role="group" aria-label="Paints">
+                <button class="tool tool--pan" type="button" data-pan="#d9391f" aria-pressed="false" style="--pan:#d9391f;--l:10.09;--t:65.47;--w:6.49;--h:15.71"><span>Vermilion paint</span></button>
+                <button class="tool tool--pan" type="button" data-pan="#e3a80c" aria-pressed="false" style="--pan:#e3a80c;--l:16.58;--t:65.47;--w:6.65;--h:15.71"><span>Yellow paint</span></button>
+                <button class="tool tool--pan" type="button" data-pan="#1f3fa8" aria-pressed="true" style="--pan:#1f3fa8;--l:23.22;--t:65.47;--w:6.65;--h:15.71"><span>Ultramarine paint</span></button>
+                <button class="tool tool--pan" type="button" data-pan="#0f7a5f" aria-pressed="false" style="--pan:#0f7a5f;--l:29.87;--t:65.47;--w:6.65;--h:15.71"><span>Viridian paint</span></button>
+                <button class="tool tool--pan" type="button" data-pan="#22211f" aria-pressed="false" style="--pan:#22211f;--l:36.51;--t:65.47;--w:6.88;--h:15.71"><span>Black paint</span></button>
+              </span>
+            </span>
+            <span class="tray__kit" role="group" aria-label="Marks and cloth">
+              <button class="tool" type="button" data-tool="dot" data-name="dots" aria-pressed="false" style="--l:45.74;--t:63.61;--w:16.73;--h:22.08;--gl:42.38;--gt:57.23;--gw:23.38;--gh:35.15"><span>Dots</span></button>
+              <button class="tool" type="button" data-tool="crop" data-name="crop corners" aria-pressed="false" style="--l:63.72;--t:57.39;--w:14.70;--h:28.62;--gl:60.91;--gt:51.94;--gw:20.72;--gh:40.44"><span>Crop corners</span></button>
+              <button class="tool" type="button" data-tool="cloth" data-name="cloth" aria-pressed="false" style="--l:71.07;--t:15.40;--w:23.14;--h:53.50;--gl:68.26;--gt:8.71;--gw:30.10;--gh:67.81"><span>Cloth</span></button>
+            </span>
           </div>
         </div>
       </div>
@@ -228,22 +305,22 @@
           <figure class="print on-rebate">
             <p class="print__edge edge"><span>The panel</span><span>11 seats, 1 fact check</span></p>
             <ul class="seats">
-              <li>Story</li>
-              <li>Character</li>
-              <li>Light</li>
-              <li>Edit</li>
-              <li>Titles</li>
-              <li>Product</li>
-              <li>AI feasibility</li>
-              <li>New user</li>
-              <li>Engineer</li>
-              <li>QA</li>
-              <li class="seat--against">The case against
-                <svg class="mark" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <li style="--i: 0">Story</li>
+              <li style="--i: 1">Character</li>
+              <li style="--i: 2">Light</li>
+              <li style="--i: 3">Edit</li>
+              <li style="--i: 4">Titles</li>
+              <li style="--i: 5">Product</li>
+              <li style="--i: 6">AI feasibility</li>
+              <li style="--i: 7">New user</li>
+              <li style="--i: 8">Engineer</li>
+              <li style="--i: 9">QA</li>
+              <li class="seat--against" style="--i: 10">The case against
+                <svg class="mark" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" data-cue="seats">
                   <path d="M7 54C4 22 20 5 51 4c31-1 46 14 45 46S81 96 50 96 6 86 8 48c1-12 5-21 11-28" />
                 </svg>
               </li>
-              <li class="seat--check">Fact check</li>
+              <li class="seat--check" style="--i: 11">Fact check</li>
             </ul>
             <p class="print__edge edge"><span>Notes name the problem. You decide.</span></p>
           </figure>
@@ -312,6 +389,15 @@
               <video src="/videos/arcteryx-puppet.mp4" poster="/images/arcteryx-poster.webp" autoplay muted loop
                 playsinline preload="metadata"
                 aria-label="Felt puppet climber in an orange jacket on a snowy rock face"></video>
+            </div>
+            <div class="print__sound" aria-hidden="true">
+              <svg viewBox="0 0 240 12" preserveAspectRatio="none">
+                <path id="spot-wave"
+                  d="M0 6L0.5 5.6L1.5 5.3L2.5 4.1L3.5 2.6L4.5 2.1L5.5 2L6.5 3.2L7.5 4.2L8.5 2.1L9.5 2.5L10.5 2L11.5 3.2L12.5 3.4L13.5 3.8L14.5 4.2L15.5 4.1L16.5 4.1L17.5 4.2L18.5 4.1L19.5 4.2L20.5 4.3L21.5 2.4L22.5 1.7L23.5 3.2L24.5 1.9L25.5 2.6L26.5 2.2L27.5 3.2L28.5 3L29.5 3.4L30.5 4.2L31.5 4.7L32.5 4.6L33.5 4.8L34.5 4.9L35.5 2.4L36.5 2.1L37.5 1.7L38.5 3.1L39.5 3L40.5 2.3L41.5 2.7L42.5 1.7L43.5 2.2L44.5 3.2L45.5 3.3L46.5 4L47.5 1.9L48.5 2.7L49.5 4.3L50.5 2.1L51.5 2.9L52.5 4.1L53.5 2.7L54.5 2.5L55.5 2.6L56.5 3.4L57.5 3.9L58.5 3.7L59.5 3.9L60.5 4.5L61.5 4.9L62.5 5.2L63.5 5.1L64.5 5.3L65.5 5.3L66.5 5.2L67.5 5.2L68.5 5.1L69.5 5.3L70.5 5.2L71.5 4.7L72.5 4.8L73.5 5.1L74.5 5.1L75.5 5.1L76.5 5L77.5 4.7L78.5 4.8L79.5 4.9L80.5 4.7L81.5 4.8L82.5 1.8L83.5 3.3L84.5 4.8L85.5 4.8L86.5 4.9L87.5 4.9L88.5 5L89.5 4.9L90.5 2.7L91.5 2.7L92.5 2.4L93.5 4.8L94.5 2.2L95.5 3.7L96.5 3.6L97.5 4.5L98.5 2.2L99.5 2.7L100.5 3.9L101.5 3.4L102.5 3L103.5 3.3L104.5 4.1L105.5 4.7L106.5 3.5L107.5 3.3L108.5 3.4L109.5 2.4L110.5 4.1L111.5 2.4L112.5 2.5L113.5 2.3L114.5 2.1L115.5 2.5L116.5 3.2L117.5 2.3L118.5 4.1L119.5 3.7L120.5 3.2L121.5 2.8L122.5 3.8L123.5 2.1L124.5 2.1L125.5 3.3L126.5 3.6L127.5 3.2L128.5 2.2L129.5 2.9L130.5 3.9L131.5 4.6L132.5 4.6L133.5 4.4L134.5 3.8L135.5 2.7L136.5 0.9L137.5 1.6L138.5 1.5L139.5 0.7L140.5 0.5L141.5 2.4L142.5 3.4L143.5 3.1L144.5 2.6L145.5 3.4L146.5 3.6L147.5 3L148.5 3.1L149.5 3.5L150.5 3.2L151.5 2.8L152.5 3.4L153.5 3.9L154.5 3.7L155.5 3.7L156.5 3L157.5 3.2L158.5 3.5L159.5 3.5L160.5 4L161.5 3.9L162.5 3.6L163.5 3.8L164.5 3.7L165.5 3.4L166.5 3.4L167.5 4L168.5 3.7L169.5 2.8L170.5 3.1L171.5 3.3L172.5 3.4L173.5 3.6L174.5 3.8L175.5 4.1L176.5 4.2L177.5 3.7L178.5 3.6L179.5 3.8L180.5 3.8L181.5 3.6L182.5 3.5L183.5 2.4L184.5 2.8L185.5 2.6L186.5 2.6L187.5 3.5L188.5 2.7L189.5 3.7L190.5 3.1L191.5 3.2L192.5 3.5L193.5 4.1L194.5 3.9L195.5 3.9L196.5 3.9L197.5 3.9L198.5 4.1L199.5 3.9L200.5 3.9L201.5 4L202.5 2.8L203.5 2.4L204.5 2.2L205.5 3.2L206.5 2.9L207.5 2.6L208.5 3.2L209.5 2.5L210.5 2.9L211.5 4L212.5 2.4L213.5 2.6L214.5 2.9L215.5 2.7L216.5 2.5L217.5 3L218.5 3.4L219.5 3.7L220.5 4L221.5 4L222.5 4.1L223.5 4.5L224.5 4.6L225.5 4.7L226.5 4.7L227.5 4.7L228.5 2.1L229.5 2.8L230.5 2.9L231.5 3.2L232.5 3.1L233.5 3.3L234.5 4.2L235.5 4.2L236.5 4.3L237.5 4.2L238.5 5L239.5 5.3L240 6L239.5 6.7L238.5 7L237.5 7.8L236.5 7.7L235.5 7.8L234.5 7.8L233.5 8.7L232.5 8.9L231.5 8.8L230.5 9.1L229.5 9.2L228.5 9.9L227.5 7.3L226.5 7.3L225.5 7.3L224.5 7.4L223.5 7.5L222.5 7.9L221.5 8L220.5 8L219.5 8.3L218.5 8.6L217.5 9L216.5 9.5L215.5 9.3L214.5 9.1L213.5 9.4L212.5 9.6L211.5 8L210.5 9.1L209.5 9.5L208.5 8.8L207.5 9.4L206.5 9.1L205.5 8.8L204.5 9.8L203.5 9.6L202.5 9.2L201.5 8L200.5 8.1L199.5 8.1L198.5 7.9L197.5 8.1L196.5 8.1L195.5 8.1L194.5 8.1L193.5 7.9L192.5 8.5L191.5 8.8L190.5 8.9L189.5 8.3L188.5 9.3L187.5 8.5L186.5 9.4L185.5 9.4L184.5 9.2L183.5 9.6L182.5 8.5L181.5 8.4L180.5 8.2L179.5 8.2L178.5 8.4L177.5 8.3L176.5 7.8L175.5 7.9L174.5 8.2L173.5 8.4L172.5 8.6L171.5 8.7L170.5 8.9L169.5 9.2L168.5 8.3L167.5 8L166.5 8.6L165.5 8.6L164.5 8.3L163.5 8.2L162.5 8.4L161.5 8.1L160.5 8L159.5 8.5L158.5 8.5L157.5 8.8L156.5 9L155.5 8.3L154.5 8.3L153.5 8.1L152.5 8.6L151.5 9.2L150.5 8.8L149.5 8.5L148.5 8.9L147.5 9L146.5 8.4L145.5 8.6L144.5 9.4L143.5 8.9L142.5 8.6L141.5 9.6L140.5 11.5L139.5 11.3L138.5 10.5L137.5 10.4L136.5 11.1L135.5 9.3L134.5 8.2L133.5 7.6L132.5 7.4L131.5 7.4L130.5 8.1L129.5 9.1L128.5 9.8L127.5 8.8L126.5 8.4L125.5 8.7L124.5 9.9L123.5 9.9L122.5 8.2L121.5 9.2L120.5 8.8L119.5 8.3L118.5 7.9L117.5 9.7L116.5 8.8L115.5 9.5L114.5 9.9L113.5 9.7L112.5 9.5L111.5 9.6L110.5 7.9L109.5 9.6L108.5 8.6L107.5 8.7L106.5 8.5L105.5 7.3L104.5 7.9L103.5 8.7L102.5 9L101.5 8.6L100.5 8.1L99.5 9.3L98.5 9.8L97.5 7.5L96.5 8.4L95.5 8.3L94.5 9.8L93.5 7.2L92.5 9.6L91.5 9.3L90.5 9.3L89.5 7.1L88.5 7L87.5 7.1L86.5 7.1L85.5 7.2L84.5 7.2L83.5 8.7L82.5 10.2L81.5 7.2L80.5 7.3L79.5 7.1L78.5 7.2L77.5 7.3L76.5 7L75.5 6.9L74.5 6.9L73.5 6.9L72.5 7.2L71.5 7.3L70.5 6.8L69.5 6.7L68.5 6.9L67.5 6.8L66.5 6.8L65.5 6.7L64.5 6.7L63.5 6.9L62.5 6.8L61.5 7.1L60.5 7.5L59.5 8.1L58.5 8.3L57.5 8.1L56.5 8.6L55.5 9.4L54.5 9.5L53.5 9.3L52.5 7.9L51.5 9.1L50.5 9.9L49.5 7.7L48.5 9.3L47.5 10.1L46.5 8L45.5 8.7L44.5 8.8L43.5 9.8L42.5 10.3L41.5 9.3L40.5 9.7L39.5 9L38.5 8.9L37.5 10.3L36.5 9.9L35.5 9.6L34.5 7.1L33.5 7.2L32.5 7.4L31.5 7.3L30.5 7.8L29.5 8.6L28.5 9L27.5 8.8L26.5 9.8L25.5 9.4L24.5 10.1L23.5 8.8L22.5 10.3L21.5 9.6L20.5 7.7L19.5 7.8L18.5 7.9L17.5 7.8L16.5 7.9L15.5 7.9L14.5 7.8L13.5 8.2L12.5 8.6L11.5 8.8L10.5 10L9.5 9.5L8.5 9.9L7.5 7.8L6.5 8.8L5.5 10L4.5 9.9L3.5 9.4L2.5 7.9L1.5 6.7L0.5 6.4Z" />
+              </svg>
+              <svg viewBox="0 0 240 12" preserveAspectRatio="none">
+                <use href="#spot-wave" />
+              </svg>
             </div>
             <p class="print__edge edge"><span>1280 × 720</span><span>Playing muted</span></p>
           </figure>
@@ -500,7 +586,12 @@
   <!-- ===== CONTACT ===== -->
   <footer class="end on-rebate" id="contact">
     <div class="wrap">
-      <h2>Hiring a creative technologist? Let's talk.</h2>
+      <h2>Hiring a creative technologist?
+        <span class="talk">Let's talk.<svg class="mark mark--under" viewBox="0 0 100 20" preserveAspectRatio="none"
+            aria-hidden="true">
+            <path d="M2 12C18 6 34 15 52 9S84 5 98 10" />
+          </svg></span>
+      </h2>
       <p class="end__links">
         <a href="mailto:ejspector@gmail.com">ejspector@gmail.com</a>
         <a href="https://github.com/ejspector-code" target="_blank" rel="noopener">GitHub</a>
@@ -509,6 +600,69 @@
       <p class="end__fine edge">&copy; 2026 Eric Spector</p>
     </div>
   </footer>
+
+  <!-- ===== MARKS: whatever a visitor draws with the tools under the name lands on this layer ===== -->
+  <!-- The textures of the marks. Wax is dense with a crumbly edge and a little tone; charcoal catches the coarse
+       tooth of the sheet and smudges into a soft drag;
+       a wash wobbles, pools darker at its edge and granulates. Each mark gives its own filter room. -->
+  <svg class="scribble-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="f-wax" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G" result="edge" />
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.2 2.95" result="tone" />
+        <feComposite in="edge" in2="tone" operator="in" />
+      </filter>
+      <filter id="f-charcoal" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="2" result="wobble" />
+        <feDisplacementMap in="SourceGraphic" in2="wobble" scale="6" xChannelSelector="R" yChannelSelector="G" result="edge" />
+        <feGaussianBlur in="edge" stdDeviation="1.3" result="soft" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="2" seed="8" result="grain" />
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.15" result="tooth" />
+        <feComposite in="soft" in2="tooth" operator="in" />
+      </filter>
+      <filter id="f-smudge" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" result="drag" />
+        <feDisplacementMap in="SourceGraphic" in2="drag" scale="10" xChannelSelector="R" yChannelSelector="G" result="spread" />
+        <feGaussianBlur in="spread" stdDeviation="6" result="soft" />
+        <feColorMatrix in="drag" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.2 0.2" result="mottle" />
+        <feComposite in="soft" in2="mottle" operator="in" />
+      </filter>
+      <filter id="f-wash" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="11" result="wobble" />
+        <feDisplacementMap in="SourceGraphic" in2="wobble" scale="12" xChannelSelector="R" yChannelSelector="B" result="shape" />
+        <feGaussianBlur in="shape" stdDeviation="1.2" result="soft" />
+        <feMorphology in="soft" operator="erode" radius="2" result="inner" />
+        <feGaussianBlur in="inner" stdDeviation="1.6" result="innerSoft" />
+        <feComposite in="soft" in2="innerSoft" operator="out" result="rim" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.45" numOctaves="2" seed="5" result="grain" />
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.6 0.55" result="pigment" />
+        <feColorMatrix in="wobble" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.1 0.35" result="pooling" />
+        <feComposite in="soft" in2="pigment" operator="in" result="grained" />
+        <feComposite in="grained" in2="pooling" operator="in" result="body" />
+        <feComponentTransfer in="body" result="bodyThin"><feFuncA type="linear" slope="0.46" /></feComponentTransfer>
+        <feComponentTransfer in="rim" result="rimThin"><feFuncA type="linear" slope="0.55" /></feComponentTransfer>
+        <feMerge><feMergeNode in="bodyThin" /><feMergeNode in="rimThin" /></feMerge>
+      </filter>
+      <!-- The pooled edge of the same wash, drawn again on the pencil layer: the body multiplies into the page
+           and vanishes on black film, as transparent paint does, but the pigment at its edge still shows. -->
+      <filter id="f-wash-rim" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="11" result="wobble" />
+        <feDisplacementMap in="SourceGraphic" in2="wobble" scale="12" xChannelSelector="R" yChannelSelector="B" result="shape" />
+        <feGaussianBlur in="shape" stdDeviation="1.2" result="soft" />
+        <feMorphology in="soft" operator="erode" radius="2" result="inner" />
+        <feGaussianBlur in="inner" stdDeviation="1.6" result="innerSoft" />
+        <feComposite in="soft" in2="innerSoft" operator="out" result="rim" />
+        <feComponentTransfer in="rim"><feFuncA type="linear" slope="0.5" /></feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+  <svg class="scribble scribble--paint" id="paint" aria-hidden="true" focusable="false"></svg>
+  <svg class="scribble" id="scribble" aria-hidden="true" focusable="false"></svg>
+  <div class="inhand" data-inhand hidden>
+    <button type="button" data-wipe hidden>Wipe marks</button>
+    <button type="button" data-put-down>Put it down</button>
+  </div>
 
   <!-- ===== VIEWER ===== -->
   <dialog class="viewer on-rebate" id="viewer" aria-label="Enlargement">
